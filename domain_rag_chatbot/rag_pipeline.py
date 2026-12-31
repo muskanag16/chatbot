@@ -15,12 +15,9 @@ def get_active_gemini_model(api_key: str) -> str:
     
     # Priority list of preferred stable models
     preferred_models = [
-        "gemini-2.5-flash",
-        "gemini-2.0-flash",
-        "gemini-1.5-flash",
-        "gemini-1.5-flash-001",
-        "gemini-1.5-flash-002",
-        "gemini-1.5-pro-002"
+        "gemini-3.5-flash-lite",
+        "gemini-3.6-flash",
+        "gemini-3.8-flash"
     ]
     
     try:
@@ -42,9 +39,9 @@ def get_active_gemini_model(api_key: str) -> str:
             return available_models[0]
             
     except Exception as e:
-        print(f"Warning: Model auto-discovery failed ({e}). Falling back to 'gemini-1.5-flash'.")
+        print(f"Warning: Model auto-discovery failed ({e}). Falling back to 'gemini-3.5-flash-lite'.")
     
-    return "gemini-1.5-flash"
+    return "gemini-3.5-flash-lite"
 
 def answer_query(vector_store, query: str, api_key: str = None) -> dict:
     """
@@ -95,7 +92,7 @@ def answer_query(vector_store, query: str, api_key: str = None) -> dict:
             unique_sources.append(s)
             
     return {
-        "answer": response.content,
+        "answer": str(response.text),
         "sources": unique_sources,
         "model_used": model_name
     }
